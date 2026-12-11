@@ -1,6 +1,6 @@
-# SIGA
+# Netos Leão
 
-Sistema web para gestão de locações imobiliárias. O SIGA reúne em um só lugar o cadastro de imóveis, proprietários e inquilinos, o acompanhamento dos contratos e a operação financeira das locações.
+Sistema web para gestão de locações imobiliárias. O Netos Leão reúne em um só lugar o cadastro de imóveis, proprietários e inquilinos, o acompanhamento dos contratos e a operação financeira das locações.
 
 ## Funcionalidades
 
