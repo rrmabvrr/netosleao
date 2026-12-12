@@ -107,13 +107,13 @@
 
         </div>
 
-        <!-- Coluna Direita: Dados de Contato e Repasse -->
+        <!-- Coluna Direita: Dados de Contato -->
         <div class="space-y-6">
             
             <!-- Dados Bancários & PIX -->
             <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-md">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Dados de Repasse (PIX / TED)</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Dados Bancários do Proprietário</span>
                     <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>

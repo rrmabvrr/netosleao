@@ -220,8 +220,8 @@
         </div>
     @endif
 
-    <!-- Banner Alertas: Inadimplência e Repasses Pendentes -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <!-- Banner de alerta de inadimplência -->
+    <div class="grid grid-cols-1">
         
         <!-- Alerta de Inadimplência -->
         <div class="bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200/80 rounded-2xl p-5 flex items-center justify-between">
@@ -240,27 +240,6 @@
             <div>
                 <a href="{{ route('invoices.index', ['status' => 'overdue']) }}" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors whitespace-nowrap">
                     Cobrar / Dar Baixa
-                </a>
-            </div>
-        </div>
-
-        <!-- Alerta de Repasses Pendentes -->
-        <div class="bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/80 rounded-2xl p-5 flex items-center justify-between">
-            <div class="flex items-start gap-4">
-                <div class="p-3 bg-amber-100 text-amber-700 rounded-xl mt-0.5">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="text-sm font-bold text-amber-950">Repasses aos Proprietários Pendentes</h3>
-                    <p class="text-2xl font-extrabold text-amber-700 mt-1">R$ {{ number_format($totalPendingPayoutAmount, 2, ',', '.') }}</p>
-                    <p class="text-xs text-amber-800/80 mt-0.5">{{ $pendingPayouts->count() }} repasse(s) de aluguéis já recebidos prontos para envio.</p>
-                </div>
-            </div>
-            <div>
-                <a href="{{ route('invoices.index', ['payout_status' => 'pending']) }}" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors whitespace-nowrap">
-                    Fazer Repasses
                 </a>
             </div>
         </div>

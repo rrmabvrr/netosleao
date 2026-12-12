@@ -39,7 +39,6 @@ Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.ind
 Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
 Route::get('/invoices/{invoice}/receipt', [InvoiceController::class, 'receipt'])->name('invoices.receipt');
 Route::post('/invoices/{invoice}/pay', [InvoiceController::class, 'registerPayment'])->name('invoices.pay');
-Route::post('/invoices/{invoice}/payout', [InvoiceController::class, 'markPayout'])->name('invoices.payout');
 Route::post('/invoices/{invoice}/bank-slip', [InvoiceController::class, 'generateBankSlip'])
     ->name('invoices.bank-slip');
 Route::post('/webhooks/asaas', AsaasWebhookController::class)->name('webhooks.asaas');

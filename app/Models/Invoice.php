@@ -29,9 +29,6 @@ class Invoice extends Model
         'payment_date',
         'payment_method',
         'status',
-        'owner_payout_amount',
-        'owner_payout_status',
-        'owner_payout_date',
         'notes',
         'asaas_payment_id',
         'bank_slip_url',
@@ -43,7 +40,6 @@ class Invoice extends Model
         return [
             'due_date' => 'date',
             'payment_date' => 'date',
-            'owner_payout_date' => 'date',
             'rent_amount' => 'decimal:2',
             'condo_amount' => 'decimal:2',
             'iptu_amount' => 'decimal:2',
@@ -52,7 +48,6 @@ class Invoice extends Model
             'late_fee' => 'decimal:2',
             'total_amount' => 'decimal:2',
             'paid_amount' => 'decimal:2',
-            'owner_payout_amount' => 'decimal:2',
             'asaas_billed_amount' => 'decimal:2',
         ];
     }
@@ -85,17 +80,6 @@ class Invoice extends Model
                 'credit_card' => 'Cartão de Crédito',
                 'cash' => 'Dinheiro',
                 default => $this->payment_method ? ucfirst($this->payment_method) : '-',
-            }
-        );
-    }
-
-    public function ownerPayoutStatusLabel(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => match ($this->owner_payout_status) {
-                'paid' => 'Repassado',
-                'pending' => 'Aguardando Repasse',
-                default => ucfirst($this->owner_payout_status),
             }
         );
     }
@@ -134,14 +118,6 @@ class Invoice extends Model
             'payment_date' => $date ?: now()->format('Y-m-d'),
             'late_fee' => $lateFee,
             'notes' => $notes ?: $this->notes,
-        ]);
-    }
-
-    public function markPayoutAsPaid(?string $date = null): void
-    {
-        $this->update([
-            'owner_payout_status' => 'paid',
-            'owner_payout_date' => $date ?: now()->format('Y-m-d'),
         ]);
     }
 }

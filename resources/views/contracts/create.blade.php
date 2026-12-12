@@ -153,12 +153,6 @@
                               x-text="'R$ ' + (parseFloat(rentAmount || 0) * (parseFloat(adminFeePct || 0) / 100)).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})">
                         </span>
                     </div>
-                    <div>
-                        <span class="text-slate-500 block">Repasse Líquido ao Proprietário</span>
-                        <span class="text-base font-bold text-emerald-700" 
-                              x-text="'R$ ' + (parseFloat(rentAmount || 0) - (parseFloat(rentAmount || 0) * (parseFloat(adminFeePct || 0) / 100))).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})">
-                        </span>
-                    </div>
                 </div>
             </div>
 

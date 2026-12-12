@@ -2,7 +2,7 @@
 
 @section('title', 'Proprietários')
 @section('page_title', 'Proprietários de Imóveis')
-@section('page_subtitle', 'Gestão de locadores e contas de repasse de aluguéis')
+@section('page_subtitle', 'Cadastro e dados de contato dos proprietários')
 
 @section('content')
 <div class="space-y-6">
@@ -33,22 +33,26 @@
         </form>
 
         <!-- New Owner Button -->
-        <a href="{{ route('owners.create') }}" 
-           class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-xs transition-colors whitespace-nowrap">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-            </svg>
-            Novo Proprietário
-        </a>
+        @unless($hasOwner)
+            <a href="{{ route('owners.create') }}"
+               class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-xs transition-colors whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+                Cadastrar Proprietário
+            </a>
+        @endunless
     </div>
 
     <!-- Owners List Table -->
     @if($owners->isEmpty())
         <div class="bg-white rounded-2xl p-12 text-center border border-slate-200/80">
             <p class="text-sm font-semibold text-slate-700">Nenhum proprietário encontrado.</p>
-            <div class="mt-4">
+            @unless($hasOwner)
+                <div class="mt-4">
                 <a href="{{ route('owners.create') }}" class="text-xs font-semibold text-brand-600 hover:underline">+ Cadastrar proprietário</a>
-            </div>
+                </div>
+            @endunless
         </div>
     @else
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
@@ -59,7 +63,7 @@
                             <th class="px-6 py-4">Proprietário</th>
                             <th class="px-6 py-4">Documento</th>
                             <th class="px-6 py-4">Contatos</th>
-                            <th class="px-6 py-4">Conta / PIX Repasse</th>
+                            <th class="px-6 py-4">Dados Bancários</th>
                             <th class="px-6 py-4 text-center">Imóveis</th>
                             <th class="px-6 py-4 text-right">Ações</th>
                         </tr>

@@ -24,8 +24,6 @@ class InvoiceFactory extends Factory
         $condo = fake()->randomFloat(2, 300, 900);
         $iptu = fake()->randomFloat(2, 90, 350);
         $total = $rent + $condo + $iptu;
-        $adminFee = $rent * 0.10;
-        $ownerPayout = $rent - $adminFee;
 
         $dueDate = fake()->dateTimeBetween('-2 months', '+1 month');
 
@@ -42,8 +40,6 @@ class InvoiceFactory extends Factory
             'late_fee' => 0,
             'total_amount' => $total,
             'status' => 'pending',
-            'owner_payout_amount' => $ownerPayout,
-            'owner_payout_status' => 'pending',
         ];
     }
 }

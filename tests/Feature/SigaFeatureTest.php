@@ -7,14 +7,58 @@ use App\Models\Owner;
 use App\Models\Property;
 use App\Models\RentalContract;
 use App\Models\Tenant;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class SigaFeatureTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_invoice_schema_does_not_store_owner_payout_fields(): void
+    {
+        $this->assertFalse(Schema::hasColumn('invoices', 'owner_payout_amount'));
+        $this->assertFalse(Schema::hasColumn('invoices', 'owner_payout_status'));
+        $this->assertFalse(Schema::hasColumn('invoices', 'owner_payout_date'));
+    }
+
+    public function test_invoice_listing_does_not_show_owner_payout_controls(): void
+    {
+        Invoice::factory()->create();
+
+        $this->get(route('invoices.index'))
+            ->assertOk()
+            ->assertDontSee('Repasses Pendentes')
+            ->assertDontSee('Efetuar Repasse');
+    }
+
+    public function test_database_seeder_creates_a_single_owner(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertDatabaseCount('owners', 1);
+    }
+
+    public function test_only_one_owner_can_be_created(): void
+    {
+        $owner = Owner::factory()->create();
+
+        $this->get(route('owners.index'))
+            ->assertOk()
+            ->assertDontSee('Cadastrar Proprietário');
+
+        $this->get(route('owners.create'))
+            ->assertRedirect(route('owners.edit', $owner));
+
+        $this->post(route('owners.store'))
+            ->assertRedirect(route('owners.index'))
+            ->assertSessionHas('error', 'O sistema permite apenas um proprietário.');
+
+        $this->assertDatabaseCount('owners', 1);
+    }
 
     public function test_dashboard_page_loads_successfully(): void
     {
@@ -563,31 +607,6 @@ class SigaFeatureTest extends TestCase
         ])->assertOk();
 
         $this->assertSame('pending', $invoice->refresh()->status);
-    }
-
-    public function test_owner_payout_registration(): void
-    {
-        $contract = RentalContract::factory()->create();
-        $contract->generateInvoices(1);
-        $invoice = $contract->invoices()->first();
-
-        // Marca a fatura como paga pelo inquilino
-        $invoice->markAsPaid(
-            amount: $invoice->total_amount,
-            method: 'pix',
-        );
-
-        $this->assertEquals('pending', $invoice->owner_payout_status);
-
-        $response = $this->post(route('invoices.payout', $invoice), [
-            'payout_date' => now()->format('Y-m-d'),
-        ]);
-
-        $response->assertRedirect();
-
-        $invoice->refresh();
-        $this->assertEquals('paid', $invoice->owner_payout_status);
-        $this->assertNotNull($invoice->owner_payout_date);
     }
 
     public function test_invoice_receipt_view(): void

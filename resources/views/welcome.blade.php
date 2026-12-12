@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Netos Leão - Sistema integrado para gestão de imóveis, contratos de locação, inquilinos, faturas e repasses financeiros.">
+    <meta name="description" content="Netos Leão - Sistema integrado para gestão de imóveis, contratos de locação, inquilinos, faturas e manutenção.">
 
     <title>{{ config('app.name', 'Netos-Leão') }} | Sistema de Gestão de Alugeis</title>
 
@@ -300,7 +300,7 @@
                     </h1>
                     
                     <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal">
-                        O SIGA reúne em um só lugar a gestão de imóveis, contratos de locação, inquilinos, cobranças, repasses e solicitações de manutenção.
+                        O SIGA reúne em um só lugar a gestão de imóveis, contratos de locação, inquilinos, cobranças e solicitações de manutenção.
                     </p>
 
                     <!-- Hero Call to Actions -->
@@ -391,7 +391,7 @@
                                         <span class="text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">+14.8%</span>
                                     </div>
                                     <div class="mt-2 text-xl sm:text-2xl font-extrabold text-white">R$ 284.950</div>
-                                    <div class="mt-1 text-[11px] text-slate-500">Repasses 100% em dia</div>
+                                    <div class="mt-1 text-[11px] text-slate-500">Cobranças em acompanhamento</div>
                                 </div>
 
                                 <div class="rounded-xl p-4 bg-slate-900/60 border border-white/5">
@@ -647,7 +647,7 @@
                     </div>
                     <div>
                         <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 tracking-tight">99.4%</div>
-                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-400">Pontualidade nos Repasses</div>
+                        <div class="mt-1 text-xs sm:text-sm font-medium text-slate-400">Pontualidade nos Pagamentos</div>
                     </div>
                     <div>
                         <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">&lt; 15 min</div>
@@ -698,7 +698,7 @@
                         </div>
                     </div>
 
-                    <!-- Card 2: Faturamento & Repasse -->
+                    <!-- Card 2: Cobrança -->
                     <div class="glass-card-interactive rounded-2xl p-7 flex flex-col justify-between">
                         <div>
                             <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6 shadow-inner">
@@ -706,7 +706,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
                                 </svg>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Cobrança & Repasse Automatizado</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Cobrança e Acompanhamento</h3>
                             <p class="text-sm text-slate-400 leading-relaxed">
                                 Emissão de faturas com PIX copia-e-cola e boleto bancário. Baixa automática em segundos e conciliação bancária direta para a conta do locador com retenção de taxa de administração.
                             </p>
@@ -1086,7 +1086,7 @@
                         </h2>
 
                         <p class="mt-4 text-slate-300 text-base sm:text-lg">
-                            Conheça os recursos do SIGA para organizar imóveis, contratos, cobranças, repasses e manutenções em um só sistema.
+                            Conheça os recursos do SIGA para organizar imóveis, contratos, cobranças e manutenções em um só sistema.
                         </p>
 
                         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1162,7 +1162,7 @@
                     <span class="text-xl">🏛️</span>
                     <div>
                         <div class="text-sm font-bold text-white">Proprietários</div>
-                        <div class="text-xs text-slate-400">Contas de repasse e IRPF</div>
+                        <div class="text-xs text-slate-400">Dados financeiros e IRPF</div>
                     </div>
                 </a>
             </div>
@@ -1192,7 +1192,7 @@
                         <span class="text-lg font-bold text-white tracking-tight">SIGA</span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Sistema integrado para organizar a gestão imobiliária, dos imóveis e contratos às faturas, repasses e manutenções.
+                        Sistema integrado para organizar a gestão imobiliária, dos imóveis e contratos às faturas e manutenções.
                     </p>
                     <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/20">
                         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
@@ -1208,7 +1208,7 @@
                         <li><a href="{{ $contractsUrl }}" class="hover:text-cyan-300 transition-colors">Contratos de Locação</a></li>
                         <li><a href="{{ $tenantsUrl }}" class="hover:text-cyan-300 transition-colors">Inquilinos</a></li>
                         <li><a href="{{ $ownersUrl }}" class="hover:text-cyan-300 transition-colors">Proprietários</a></li>
-                        <li><a href="{{ $invoicesUrl }}" class="hover:text-cyan-300 transition-colors">Faturas & Repasses</a></li>
+                        <li><a href="{{ $invoicesUrl }}" class="hover:text-cyan-300 transition-colors">Faturas</a></li>
                         <li><a href="{{ $maintenanceUrl }}" class="hover:text-cyan-300 transition-colors">Manutenção & Vistorias</a></li>
                     </ul>
                 </div>

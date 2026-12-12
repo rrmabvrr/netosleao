@@ -26,17 +26,29 @@ class OwnerController extends Controller
         }
 
         $owners = $query->orderBy('name')->paginate(12)->withQueryString();
+        $hasOwner = Owner::query()->exists();
 
-        return view('owners.index', compact('owners'));
+        return view('owners.index', compact('owners', 'hasOwner'));
     }
 
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        $owner = Owner::query()->first();
+
+        if ($owner) {
+            return redirect()->route('owners.edit', $owner);
+        }
+
         return view('owners.create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (Owner::query()->exists()) {
+            return redirect()->route('owners.index')
+                ->with('error', 'O sistema permite apenas um proprietário.');
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:owners,email',

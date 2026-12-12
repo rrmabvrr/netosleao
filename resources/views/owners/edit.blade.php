@@ -2,7 +2,7 @@
 
 @section('title', 'Editar ' . $owner->name)
 @section('page_title', 'Editar Proprietário')
-@section('page_subtitle', 'Atualize os dados cadastrais e de repasse financeiro')
+@section('page_subtitle', 'Atualize os dados cadastrais do proprietário')
 
 @section('content')
 <div class="max-w-3xl mx-auto">
@@ -80,11 +80,11 @@
                 </div>
             </div>
 
-            <!-- 3. Dados Bancários & Repasse -->
+            <!-- 3. Dados Bancários -->
             <div>
                 <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                    3. Dados Bancários para Repasse de Aluguéis
+                    3. Dados Bancários
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

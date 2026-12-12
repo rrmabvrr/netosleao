@@ -48,51 +48,6 @@ class DatabaseSeeder extends Seeder
                 'pix_key' => 'carlos.santos@email.com',
                 'notes' => 'Proprietário com 3 imóveis sob administração.',
             ],
-            [
-                'name' => 'Mariana Silveira Prado',
-                'email' => 'mariana.prado@email.com',
-                'phone' => '(11) 99123-8877',
-                'document' => '234.567.890-12',
-                'address' => 'Av. Brigadeiro Faria Lima, 2500',
-                'city' => 'São Paulo',
-                'state' => 'SP',
-                'zip_code' => '01452-000',
-                'bank_name' => 'Banco do Brasil',
-                'bank_agency' => '1890',
-                'bank_account' => '45671-2',
-                'pix_key' => '23456789012',
-                'notes' => 'Prefere recebimento sempre no primeiro dia útil após baixa.',
-            ],
-            [
-                'name' => 'Roberto Fernandes Castro',
-                'email' => 'roberto.castro@email.com',
-                'phone' => '(11) 97654-1122',
-                'document' => '345.678.901-23',
-                'address' => 'Rua Pamplona, 450',
-                'city' => 'São Paulo',
-                'state' => 'SP',
-                'zip_code' => '01405-000',
-                'bank_name' => 'Santander',
-                'bank_agency' => '0543',
-                'bank_account' => '78901-4',
-                'pix_key' => '(11) 97654-1122',
-                'notes' => 'Proprietário de imóveis comerciais.',
-            ],
-            [
-                'name' => 'Helena Beatriz Albuquerque',
-                'email' => 'helena.albuquerque@email.com',
-                'phone' => '(11) 98111-2233',
-                'document' => '456.789.012-34',
-                'address' => 'Rua Bela Cintra, 890',
-                'city' => 'São Paulo',
-                'state' => 'SP',
-                'zip_code' => '01415-000',
-                'bank_name' => 'Bradesco',
-                'bank_agency' => '2145',
-                'bank_account' => '99812-7',
-                'pix_key' => 'helena.albuquerque@email.com',
-                'notes' => 'Proprietária residencial.',
-            ],
         ];
 
         $owners = collect();
@@ -200,7 +155,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Studio todo planejado a 200m da estação Fradique Coutinho do metrô. Condomínio com academia completa, piscina no rooftop e coworking.',
             ],
             [
-                'owner_id' => $owners[1]->id,
+                'owner_id' => $owners[0]->id,
                 'code' => 'IMO-003',
                 'title' => 'Casa Térrea com Piscina - Granja Viana',
                 'type' => 'house',
@@ -222,7 +177,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Linda casa em condomínio fechado com segurança 24h, ampla área verde, espaço gourmet, piscina privativa e lareira.',
             ],
             [
-                'owner_id' => $owners[2]->id,
+                'owner_id' => $owners[0]->id,
                 'code' => 'IMO-004',
                 'title' => 'Conjunto Comercial - Av. Paulista',
                 'type' => 'commercial',
@@ -244,7 +199,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Andar comercial pronto para escritório ou consultório médico, piso elevado, forro mineral, infraestrutura de rede e 2 banheiros privativos.',
             ],
             [
-                'owner_id' => $owners[3]->id,
+                'owner_id' => $owners[0]->id,
                 'code' => 'IMO-005',
                 'title' => 'Apartamento Aconchegante - Vila Mariana',
                 'type' => 'apartment',
@@ -266,7 +221,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Apartamento reformado com armários embutidos na cozinha e dormitórios. Localização privilegiada ao lado do Colégio Arquidiocesano e metrô Santa Cruz.',
             ],
             [
-                'owner_id' => $owners[3]->id,
+                'owner_id' => $owners[0]->id,
                 'code' => 'IMO-006',
                 'title' => 'Cobertura Penthouse - Moema Pássaros',
                 'type' => 'apartment',
@@ -374,7 +329,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // Agora ajustar status de faturas para realismo
-        // Faturas dos meses anteriores como pagas e repassadas
+        // Faturas dos meses anteriores como pagas
         $pastInvoices = Invoice::where('due_date', '<', Carbon::now()->subDays(5))->get();
         foreach ($pastInvoices as $index => $invoice) {
             if ($index % 4 === 0) {
@@ -388,10 +343,6 @@ class DatabaseSeeder extends Seeder
                     amount: $invoice->total_amount,
                     method: 'pix',
                     date: $invoice->due_date->format('Y-m-d'),
-                );
-                // Marca o repasse também
-                $invoice->markPayoutAsPaid(
-                    date: $invoice->due_date->copy()->addDays(2)->format('Y-m-d')
                 );
             }
         }
@@ -409,8 +360,6 @@ class DatabaseSeeder extends Seeder
                     method: 'bank_slip',
                     date: Carbon::now()->subDays(2)->format('Y-m-d'),
                 );
-                // Repasse pendente de envio
-                $invoice->update(['owner_payout_status' => 'pending']);
             }
         }
 

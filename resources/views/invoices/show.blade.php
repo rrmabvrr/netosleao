@@ -5,10 +5,7 @@
 @section('page_subtitle', 'Demonstrativo de cobrança de aluguel e encargos')
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-8" x-data="{
-    paymentModalOpen: false,
-    payoutModalOpen: false
-}">
+<div class="max-w-4xl mx-auto space-y-8" x-data="{ paymentModalOpen: false }">
 
     <!-- Top Action Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -38,12 +35,6 @@
                     Imprimir Recibo Oficial
                 </a>
 
-                @if($invoice->owner_payout_status !== 'paid')
-                    <button @click="payoutModalOpen = true" 
-                            class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors">
-                        Efetuar Repasse
-                    </button>
-                @endif
             @endif
 
             <a href="{{ route('contracts.show', $invoice->rentalContract) }}" 
@@ -138,7 +129,7 @@
             </div>
         </div>
 
-        <!-- Dados de Pagamento & Repasse -->
+        <!-- Dados de Pagamento -->
         <div class="space-y-6">
             
             <!-- Situação do Pagamento -->
@@ -170,37 +161,6 @@
                         </button>
                     </div>
                 @endif
-            </div>
-
-            <!-- Situação do Repasse ao Proprietário -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
-                    <span>Repasse ao Proprietário</span>
-                    <span class="text-xs font-bold font-mono text-brand-700">Comissão Adm: {{ $invoice->rentalContract->admin_fee_percentage }}%</span>
-                </h3>
-
-                <div class="space-y-2 text-xs">
-                    <div class="flex justify-between items-center">
-                        <span class="text-slate-500">Proprietário Beneficiário:</span>
-                        <span class="font-bold text-slate-900">{{ $invoice->rentalContract->property->owner->name }}</span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="text-slate-500">Valor Líquido do Repasse:</span>
-                        <span class="text-sm font-extrabold text-emerald-700">R$ {{ number_format($invoice->owner_payout_amount, 2, ',', '.') }}</span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="text-slate-500">Chave PIX:</span>
-                        <span class="font-mono text-slate-800">{{ $invoice->rentalContract->property->owner->pix_key ?: 'Não informada' }}</span>
-                    </div>
-                    <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
-                        <span class="text-slate-500">Situação do Repasse:</span>
-                        @if($invoice->owner_payout_status === 'paid')
-                            <span class="text-emerald-700 font-bold">Transferido em {{ $invoice->owner_payout_date ? $invoice->owner_payout_date->format('d/m/Y') : '' }}</span>
-                        @else
-                            <span class="text-amber-700 font-semibold">Pendente de Transferência</span>
-                        @endif
-                    </div>
-                </div>
             </div>
 
         </div>
@@ -265,46 +225,6 @@
                         </button>
                         <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
                             Confirmar Pagamento
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Registrar Repasse -->
-    <div x-show="payoutModalOpen" x-cloak class="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
-        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div x-show="payoutModalOpen" @click="payoutModalOpen = false" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
-
-            <div x-show="payoutModalOpen" class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full p-6">
-                <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
-                    <h3 class="text-base font-bold text-slate-900">Efetuar Repasse ao Proprietário</h3>
-                    <button @click="payoutModalOpen = false" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
-                </div>
-
-                <form action="{{ route('invoices.payout', $invoice) }}" method="POST" class="space-y-4">
-                    @csrf
-                    
-                    <div class="p-3 bg-amber-50 rounded-xl border border-amber-200/60 text-xs text-amber-900 space-y-1">
-                        <p><strong>Proprietário:</strong> {{ $invoice->rentalContract->property->owner->name }}</p>
-                        <p><strong>Valor Líquido:</strong> R$ {{ number_format($invoice->owner_payout_amount, 2, ',', '.') }}</p>
-                        <p><strong>Chave PIX:</strong> <span class="font-mono font-semibold">{{ $invoice->rentalContract->property->owner->pix_key ?: 'Não cadastrada' }}</span></p>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Data da Transferência / Repasse *</label>
-                        <input type="date" name="payout_date" value="{{ now()->format('Y-m-d') }}" required 
-                               class="w-full rounded-xl border-slate-200 text-sm focus:ring-brand-500 focus:border-brand-500">
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
-                        <button type="button" @click="payoutModalOpen = false" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs">
-                            Confirmar Repasse
                         </button>
                     </div>
                 </form>

@@ -80,13 +80,6 @@ class RentalContract extends Model
         );
     }
 
-    public function ownerPayoutAmount(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => round(($this->rent_amount - ($this->rent_amount * ($this->admin_fee_percentage / 100))), 2)
-        );
-    }
-
     public function statusLabel(): Attribute
     {
         return Attribute::make(
@@ -176,7 +169,6 @@ class RentalContract extends Model
             );
 
             $totalAmount = $this->rent_amount + $this->condo_amount + $this->iptu_amount;
-            $ownerPayout = $this->rent_amount - ($this->rent_amount * ($this->admin_fee_percentage / 100));
 
             $status = 'pending';
             if ($dueDate->isPast()) {
@@ -195,8 +187,6 @@ class RentalContract extends Model
                 'late_fee' => 0,
                 'total_amount' => $totalAmount,
                 'status' => $status,
-                'owner_payout_amount' => $ownerPayout,
-                'owner_payout_status' => 'pending',
             ]);
 
             $createdCount++;

@@ -2,7 +2,7 @@
 
 @section('title', 'Contrato ' . $contract->contract_number)
 @section('page_title', 'Contrato ' . $contract->contract_number)
-@section('page_subtitle', 'Gestão operacional, parcelas mensais e repasses vinculados')
+@section('page_subtitle', 'Gestão operacional e parcelas mensais')
 
 @section('content')
 <div class="space-y-8" x-data="{
@@ -62,7 +62,7 @@
     </div>
 
     <!-- Financial Breakdown Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <span class="text-xs font-medium text-slate-500 block">Pacote Mensal do Inquilino</span>
@@ -81,14 +81,6 @@
                 R$ {{ number_format($contract->admin_fee_amount, 2, ',', '.') }}
             </span>
             <p class="mt-2 text-[11px] text-slate-400 border-t border-slate-100 pt-2">Retenção da imobiliária por mês</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-            <span class="text-xs font-medium text-slate-500 block">Repasse Líquido ao Proprietário</span>
-            <span class="text-2xl font-black text-emerald-700 mt-1 block">
-                R$ {{ number_format($contract->owner_payout_amount, 2, ',', '.') }}
-            </span>
-            <p class="mt-2 text-[11px] text-slate-400 border-t border-slate-100 pt-2">Valor transferido após recebimento</p>
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
@@ -176,7 +168,6 @@
                             <th class="px-6 py-4">Valor Total</th>
                             <th class="px-6 py-4 text-center">Status</th>
                             <th class="px-6 py-4">Pagamento Inquilino</th>
-                            <th class="px-6 py-4">Repasse Proprietário</th>
                             <th class="px-6 py-4 text-right">Ações</th>
                         </tr>
                     </thead>
@@ -220,15 +211,6 @@
                                         <span class="text-[10px] text-slate-400 uppercase font-mono">{{ $inv->payment_method_label }}</span>
                                     @else
                                         <span class="text-slate-400 italic">Aguardando</span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4">
-                                    @if($inv->owner_payout_status === 'paid')
-                                        <span class="text-emerald-700 font-semibold block">Repassado</span>
-                                        <span class="text-[10px] text-slate-400">{{ $inv->owner_payout_date ? $inv->owner_payout_date->format('d/m/Y') : '' }}</span>
-                                    @else
-                                        <span class="text-amber-700 font-medium block">Pendente</span>
-                                        <span class="text-[10px] text-slate-400">R$ {{ number_format($inv->owner_payout_amount, 2, ',', '.') }}</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-right">

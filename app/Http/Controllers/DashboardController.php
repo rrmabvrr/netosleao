@@ -60,28 +60,20 @@ class DashboardController extends Controller
             ->limit(6)
             ->get();
 
-        // 6. Repasses Pendentes aos Proprietários (onde inquilino já pagou mas repasse ainda não foi feito)
-        $pendingPayouts = Invoice::with(['rentalContract.property.owner'])
-            ->where('status', 'paid')
-            ->where('owner_payout_status', 'pending')
-            ->orderBy('payment_date', 'asc')
-            ->get();
-        $totalPendingPayoutAmount = $pendingPayouts->sum('owner_payout_amount');
-
-        // 7. Contratos Expirando nos Próximos 60 dias
+        // 6. Contratos Expirando nos Próximos 60 dias
         $expiringContracts = RentalContract::with(['property', 'tenant'])
             ->where('status', 'active')
             ->whereBetween('end_date', [$today, $today->copy()->addDays(60)])
             ->orderBy('end_date', 'asc')
             ->get();
 
-        // 8. Últimos Chamados de Manutenção
+        // 7. Últimos Chamados de Manutenção
         $recentMaintenance = MaintenanceRequest::with('property')
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();
 
-        // 9. Visão gerencial por Residencial/Condomínio
+        // 8. Visão gerencial por Residencial/Condomínio
         $condominiums = Property::with(['owner', 'units.activeContract'])
             ->where('type', 'condominium')
             ->orderBy('title')
@@ -142,8 +134,6 @@ class DashboardController extends Controller
             'overdueInvoices',
             'totalOverdueAmount',
             'upcomingInvoices',
-            'pendingPayouts',
-            'totalPendingPayoutAmount',
             'expiringContracts',
             'recentMaintenance',
             'condominiums',

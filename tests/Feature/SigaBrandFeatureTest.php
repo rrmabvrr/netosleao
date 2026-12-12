@@ -167,31 +167,6 @@ class SigaBrandFeatureTest extends TestCase
         $this->assertNotNull($invoice->payment_date);
     }
 
-    public function test_owner_payout_registration(): void
-    {
-        $contract = RentalContract::factory()->create();
-        $contract->generateInvoices(1);
-        $invoice = $contract->invoices()->first();
-
-        // Marca a fatura como paga pelo inquilino
-        $invoice->markAsPaid(
-            amount: $invoice->total_amount,
-            method: 'pix',
-        );
-
-        $this->assertEquals('pending', $invoice->owner_payout_status);
-
-        $response = $this->post(route('invoices.payout', $invoice), [
-            'payout_date' => now()->format('Y-m-d'),
-        ]);
-
-        $response->assertRedirect();
-
-        $invoice->refresh();
-        $this->assertEquals('paid', $invoice->owner_payout_status);
-        $this->assertNotNull($invoice->owner_payout_date);
-    }
-
     public function test_invoice_receipt_view(): void
     {
         $contract = RentalContract::factory()->create();

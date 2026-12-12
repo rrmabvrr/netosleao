@@ -23,10 +23,6 @@ class InvoiceController extends Controller
             $query->where('reference_month', $request->reference_month);
         }
 
-        if ($request->filled('payout_status')) {
-            $query->where('owner_payout_status', $request->payout_status);
-        }
-
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -42,14 +38,12 @@ class InvoiceController extends Controller
         $totalPaid = Invoice::where('status', 'paid')->sum('paid_amount');
         $totalPending = Invoice::where('status', 'pending')->sum('total_amount');
         $totalOverdue = Invoice::where('status', 'overdue')->sum('total_amount');
-        $pendingPayouts = Invoice::where('status', 'paid')->where('owner_payout_status', 'pending')->sum('owner_payout_amount');
 
         return view('invoices.index', compact(
             'invoices',
             'totalPaid',
             'totalPending',
-            'totalOverdue',
-            'pendingPayouts'
+            'totalOverdue'
         ));
     }
 
@@ -103,16 +97,5 @@ class InvoiceController extends Controller
         );
 
         return back()->with('success', "Pagamento da fatura {$invoice->invoice_number} registrado com sucesso!");
-    }
-
-    public function markPayout(Request $request, Invoice $invoice): RedirectResponse
-    {
-        $validated = $request->validate([
-            'payout_date' => 'required|date',
-        ]);
-
-        $invoice->markPayoutAsPaid($validated['payout_date']);
-
-        return back()->with('success', 'Repasse ao proprietário no valor de R$ '.number_format($invoice->owner_payout_amount, 2, ',', '.').' marcado como efetuado com sucesso!');
     }
 }

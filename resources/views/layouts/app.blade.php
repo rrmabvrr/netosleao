@@ -672,7 +672,7 @@
                 
                 <div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">@yield('page_title', 'Visão Geral')</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">@yield('page_subtitle', 'Gestão integrada de imóveis, locações e repasses')</p>
+                    <p class="text-xs text-slate-500 hidden sm:block">@yield('page_subtitle', 'Gestão integrada de imóveis, locações e cobranças')</p>
                 </div>
             </div>
 
