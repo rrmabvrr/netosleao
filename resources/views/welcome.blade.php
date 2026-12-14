@@ -1187,7 +1187,7 @@
                 <div class="md:col-span-1">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-600/20 border border-cyan-500/30">
-                            <img src="{{ asset('img/logo_siga.svg') }}" alt="SIGA" class="w-9 h-9 rounded-lg object-contain">
+                            <img src="{{ asset('img/netos-leao.svg') }}" alt="SIGA" class="w-9 h-9 rounded-lg object-contain">
                         </div>
                         <span class="text-lg font-bold text-white tracking-tight">SIGA</span>
                     </div>
